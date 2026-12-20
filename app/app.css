@@ -323,6 +323,9 @@ html:is([data-text="2"], [data-text="3"]) [data-slot="button"]:is(.h-8, .h-9, .h
   text-underline-offset: 3px;
 }
 
+.reduce-motion,
+.reduce-motion::before,
+.reduce-motion::after,
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
@@ -334,6 +337,10 @@ html:is([data-text="2"], [data-text="3"]) [data-slot="button"]:is(.h-8, .h-9, .h
 
 .reduce-motion :hover {
   translate: none !important;
+}
+
+.reduce-motion [data-slot="site-logo-mark"] {
+  rotate: none !important;
 }
 
 .easy-read body,
@@ -403,17 +410,27 @@ html:is([data-text="2"], [data-text="3"]) [data-slot="button"]:is(.h-8, .h-9, .h
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion-preference="no-preference"]) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion-preference="no-preference"])::before,
+  html:not([data-motion-preference="no-preference"])::after,
+  html:not([data-motion-preference="no-preference"]) *,
+  html:not([data-motion-preference="no-preference"]) *::before,
+  html:not([data-motion-preference="no-preference"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html:not([data-motion-preference="no-preference"]) :hover {
+    translate: none !important;
+  }
+
+  html:not([data-motion-preference="no-preference"]) [data-slot="site-logo-mark"] {
+    rotate: none !important;
   }
 }
 

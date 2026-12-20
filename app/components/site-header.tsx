@@ -26,7 +26,10 @@ export function SiteHeader() {
           href="#top"
           className="group flex items-center gap-3 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-foreground shadow-xs transition-transform group-hover:-rotate-3">
+          <span
+            data-slot="site-logo-mark"
+            className="flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-foreground shadow-xs transition-transform group-hover:-rotate-3"
+          >
             <FrogLogo className="size-6" />
           </span>
           <span className="hidden leading-tight sm:block">

@@ -20,6 +20,7 @@ export type AccessibilitySettings = {
 };
 
 type StoredSettings = Partial<AccessibilitySettings>;
+type MotionPreference = "reduce" | "no-preference";
 
 type AccessibilityContextValue = {
   settings: AccessibilitySettings;
@@ -52,6 +53,12 @@ function readStored(): StoredSettings {
   }
 }
 
+function readMotionPreference(): MotionPreference | null {
+  const { reduceMotion } = readStored();
+  if (typeof reduceMotion !== "boolean") return null;
+  return reduceMotion ? "reduce" : "no-preference";
+}
+
 function readSettings(): AccessibilitySettings {
   if (typeof window === "undefined") return defaultSettings;
 
@@ -77,8 +84,11 @@ function readSettings(): AccessibilitySettings {
   };
 }
 
-function applySettings(settings: AccessibilitySettings) {
+function applySettings(settings: AccessibilitySettings, motionPreference: MotionPreference | null) {
   const html = document.documentElement;
+  if (motionPreference) html.dataset.motionPreference = motionPreference;
+  else delete html.dataset.motionPreference;
+
   if (settings.text > 0) html.dataset.text = String(settings.text);
   else delete html.dataset.text;
 
@@ -106,6 +116,9 @@ export const accessibilityInitScript = `
     ? stored.reduceMotion
     : window.matchMedia("${motionQuery}").matches;
   var html = document.documentElement;
+  if (typeof stored.reduceMotion === "boolean") {
+    html.dataset.motionPreference = stored.reduceMotion ? "reduce" : "no-preference";
+  }
   if (text > 0) html.dataset.text = String(text);
   html.classList.toggle("contrast", contrast);
   html.classList.toggle("reduce-motion", reduceMotion);
@@ -117,10 +130,11 @@ export const accessibilityInitScript = `
 export function AccessibilityProvider({ children }: { children: ReactNode }) {
   const [settings, setSettingsState] = useState<AccessibilitySettings>(readSettings);
   const settingsRef = useRef(settings);
+  const motionPreferenceRef = useRef<MotionPreference | null>(readMotionPreference());
 
   useEffect(() => {
     settingsRef.current = settings;
-    applySettings(settings);
+    applySettings(settings, motionPreferenceRef.current);
   }, [settings]);
 
   useEffect(() => {
@@ -141,6 +155,9 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setSettings = useCallback((patch: StoredSettings) => {
+    if (typeof patch.reduceMotion === "boolean") {
+      motionPreferenceRef.current = patch.reduceMotion ? "reduce" : "no-preference";
+    }
     const nextSettings = { ...settingsRef.current, ...patch };
     settingsRef.current = nextSettings;
     setSettingsState(nextSettings);
@@ -153,6 +170,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetSettings = useCallback(() => {
+    motionPreferenceRef.current = null;
     try {
       window.localStorage.removeItem(storageKey);
     } catch {

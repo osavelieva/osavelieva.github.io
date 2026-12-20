@@ -1,4 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function readMotionStyles(page: Page) {
+  return page.evaluate(() => {
+    const button = document.querySelector("button");
+    if (!button) throw new Error("Expected a button on the page");
+
+    const duration = getComputedStyle(button).transitionDuration.split(",")[0].trim();
+    const transitionMilliseconds = duration.endsWith("ms")
+      ? Number.parseFloat(duration)
+      : Number.parseFloat(duration) * 1000;
+
+    return {
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      transitionMilliseconds,
+    };
+  });
+}
 
 test.describe("keyboard navigation", () => {
   test.skip(({ isMobile }) => isMobile, "Keyboard flows are desktop-only");
@@ -56,15 +73,98 @@ test.describe("accessibility settings", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/\bcontrast\b/);
     await expect(page.locator("html")).toHaveClass(/\breduce-motion\b/);
+
+    const reducedStyles = await readMotionStyles(page);
+    expect(reducedStyles.scrollBehavior).toBe("auto");
+    expect(reducedStyles.transitionMilliseconds).toBeLessThan(0.02);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.locator("html")).not.toHaveClass(/\breduce-motion\b/);
+    const fullMotionStyles = await readMotionStyles(page);
+    expect(fullMotionStyles.scrollBehavior).toBe("smooth");
+    expect(fullMotionStyles.transitionMilliseconds).toBeGreaterThan(1);
   });
 
-  test("an explicit choice overrides the device preference", async ({ page }) => {
+  test("manual reduced motion disables scrolling and decorative rotation and persists", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+
+    const logoLink = page.locator('a[href="#top"]').first();
+    const logoMark = page.locator('[data-slot="site-logo-mark"]');
+    await logoLink.hover();
+    await expect(logoMark).toHaveCSS("rotate", "-3deg");
+
+    await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+    await page.getByRole("switch", { name: /Reduce motion/ }).click();
+
+    await expect(page.locator("html")).toHaveClass(/\breduce-motion\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-motion-preference", "reduce");
+    const reducedStyles = await readMotionStyles(page);
+    expect(reducedStyles.scrollBehavior).toBe("auto");
+    expect(reducedStyles.transitionMilliseconds).toBeLessThan(0.02);
+
+    await page.keyboard.press("Escape");
+    await logoLink.hover();
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => resolve());
+          });
+        }),
+    );
+    await expect(logoMark).toHaveCSS("rotate", "none");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/\breduce-motion\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-motion-preference", "reduce");
+    expect((await readMotionStyles(page)).scrollBehavior).toBe("auto");
+  });
+
+  test("an explicit choice overrides the device preference and reset restores it", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.getByRole("button", { name: "Accessibility", exact: true }).click();
     await page.getByRole("switch", { name: /Reduce motion/ }).click();
+
+    await expect(page.locator("html")).not.toHaveClass(/\breduce-motion\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-motion-preference", "no-preference");
+    const fullMotionStyles = await readMotionStyles(page);
+    expect(fullMotionStyles.scrollBehavior).toBe("smooth");
+    expect(fullMotionStyles.transitionMilliseconds).toBeGreaterThan(1);
+
     await page.reload();
     await expect(page.locator("html")).not.toHaveClass(/\breduce-motion\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-motion-preference", "no-preference");
+    expect((await readMotionStyles(page)).scrollBehavior).toBe("smooth");
+
+    await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+    await page.getByRole("button", { name: "Reset to default" }).click();
+    await expect(page.locator("html")).toHaveClass(/\breduce-motion\b/);
+    expect(await page.locator("html").getAttribute("data-motion-preference")).toBeNull();
+    expect((await readMotionStyles(page)).scrollBehavior).toBe("auto");
+  });
+
+  test("an explicit motion choice applies when storage is unavailable", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("Storage unavailable", "QuotaExceededError");
+      };
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+    await page.getByRole("switch", { name: /Reduce motion/ }).click();
+
+    await expect(page.locator("html")).not.toHaveClass(/\breduce-motion\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-motion-preference", "no-preference");
+    const fullMotionStyles = await readMotionStyles(page);
+    expect(fullMotionStyles.scrollBehavior).toBe("smooth");
+    expect(fullMotionStyles.transitionMilliseconds).toBeGreaterThan(1);
   });
 
   test("reading and target preferences persist together", async ({ page }) => {
