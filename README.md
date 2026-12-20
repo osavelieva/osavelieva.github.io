@@ -1,4 +1,4 @@
-# Olena Savelieva — CV
+# Olena Savelieva – CV
 
 A single-page CV built with React, React Router, Tailwind CSS, and shadcn/ui. The visual theme is [Candyland from tweakcn](https://tweakcn.com/themes/candyland), with light, dark, and system appearance options.
 

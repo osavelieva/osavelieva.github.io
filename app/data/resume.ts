@@ -27,7 +27,7 @@ export const experiences: Experience[] = [
     id: "trinetix",
     company: "Trinetix",
     position: "Senior Frontend Developer",
-    period: "Mar 2025 — Mar 2026",
+    period: "Mar 2025 – Mar 2026",
     description:
       "Global software development company specializing in AI, GenAI, ML, and cloud solutions.",
     technologies: [
@@ -46,14 +46,14 @@ export const experiences: Experience[] = [
       "Used Copilot to make my code more succinct and maintainable.",
       "Created and maintained CI/CD jobs for the frontend apps in Azure DevOps.",
       "Did regular code reviews and shared knowledge with the team to keep everyone on the same page.",
-      "Worked in agile sprints — helped plan work, manage the backlog, and ship features on time.",
+      "Worked in agile sprints – helped plan work, manage the backlog, and ship features on time.",
     ],
   },
   {
     id: "mgid",
     company: "MGID",
     position: "Frontend Technical Lead",
-    period: "Jan 2023 — Jan 2025",
+    period: "Jan 2023 – Jan 2025",
     description: "Native advertising platform delivering billions of news stories globally.",
     technologies: [
       "Angular",
@@ -79,7 +79,7 @@ export const experiences: Experience[] = [
     id: "swiss-re",
     company: "Swiss Re",
     position: "Frontend Technical Lead",
-    period: "Jun 2020 — Oct 2022",
+    period: "Jun 2020 – Oct 2022",
     description: "Global reinsurance leader with 70+ offices worldwide since 1863.",
     technologies: [
       "Angular",
@@ -96,7 +96,7 @@ export const experiences: Experience[] = [
     ],
     achievements: [
       "Built and maintained a web app for showing geospatial data on interactive maps.",
-      "Led the frontend team — coordinated work, made technical decisions, and kept feature delivery on track.",
+      "Led the frontend team – coordinated work, made technical decisions, and kept feature delivery on track.",
       "Worked with geospatial experts to make map data easier for users to understand.",
       "Maintained map styles in Mapbox Studio and generated vector tiles from GeoJSON using CLI tools.",
       "Mentored junior developers and onboarded new team members through code reviews and pair programming.",
@@ -108,7 +108,7 @@ export const experiences: Experience[] = [
     id: "studytube",
     company: "Studytube",
     position: "Senior Frontend Developer",
-    period: "Dec 2018 — Jun 2020",
+    period: "Dec 2018 – Jun 2020",
     description:
       "Learning platform serving clients across Benelux, DACH, and Scandinavian regions.",
     technologies: [
@@ -138,7 +138,7 @@ export const experiences: Experience[] = [
     id: "fundedbyme",
     company: "FundedByMe",
     position: "Middle Frontend Developer",
-    period: "Jul 2016 — Dec 2018",
+    period: "Jul 2016 – Dec 2018",
     description:
       "Stockholm-based equity crowdfunding platform (now inactive); raised €52M+ across 25 countries.",
     technologies: [
@@ -167,7 +167,7 @@ export const experiences: Experience[] = [
     id: "echostar",
     company: "EchoStar Corporation",
     position: "Frontend Developer",
-    period: "Oct 2015 — Jun 2016",
+    period: "Oct 2015 – Jun 2016",
     description: "Satellite communication solutions provider (NASDAQ: SATS).",
     technologies: [
       "JavaScript",
@@ -192,7 +192,7 @@ export const experiences: Experience[] = [
     id: "mobidev",
     company: "MobiDev",
     position: "Frontend Developer",
-    period: "Oct 2014 — May 2015",
+    period: "Oct 2014 – May 2015",
     description: "Software development company serving clients in the US, Canada, and Europe.",
     technologies: ["HTML5", "CSS3", "JavaScript", "jQuery", "Adobe Photoshop"],
     achievements: [
@@ -205,7 +205,7 @@ export const experiences: Experience[] = [
     id: "xpann",
     company: "XPANN",
     position: "Frontend Developer · Freelancer",
-    period: "Jan 2014 — Jun 2014",
+    period: "Jan 2014 – Jun 2014",
     description: "B2B wholesale marketplace (now inactive).",
     technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Adobe Photoshop"],
     achievements: [
@@ -271,5 +271,5 @@ export const education = {
   institution: "KSTUCA",
   degree: "Master in Ecology and Environment Protection",
   location: "Kharkiv, Ukraine",
-  period: "Jan 2004 — Jan 2009",
+  period: "Jan 2004 – Jan 2009",
 };
