@@ -18,6 +18,7 @@
     "build/**",
     "test-results/**",
     "playwright-report/**",
-    "input/**"
+    "input/**",
+    "public/google*.html"
   ]
 }
