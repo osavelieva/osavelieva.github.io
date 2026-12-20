@@ -29,6 +29,10 @@ Common commands:
 ```sh
 npm ci
 npm run dev
+npm run format
+npm run format:check
+npm run lint
+npm run lint:fix
 npm run typecheck
 npm run build
 npm run preview
@@ -99,6 +103,8 @@ Before considering a change complete, run as applicable:
 
 ```sh
 npm ci
+npm run format:check
+npm run lint
 npm run typecheck
 npm run build
 npm run test:e2e

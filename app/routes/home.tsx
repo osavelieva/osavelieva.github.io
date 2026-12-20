@@ -1,4 +1,3 @@
-import type { Route } from "./+types/home";
 import { EducationSection } from "~/components/education-section";
 import { ExperienceTimeline } from "~/components/experience-timeline";
 import { Hero } from "~/components/hero";
@@ -7,7 +6,7 @@ import { SiteHeader } from "~/components/site-header";
 import { SkillsSection } from "~/components/skills-section";
 import { profile } from "~/data/resume";
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   const title = `${profile.name} — ${profile.role}`;
   const description =
     "Senior Frontend Developer with 10+ years of experience in Angular, React, and TypeScript, frontend leadership, AI-integrated products, and geospatial visualizations.";

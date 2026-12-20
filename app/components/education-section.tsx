@@ -1,20 +1,8 @@
-import {
-  ArrowUpRight,
-  CalendarDays,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, GraduationCap, Linkedin, Mail, MapPin } from "lucide-react";
+
 import { SectionHeading } from "~/components/section-heading";
 import { Button } from "~/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { education, profile } from "~/data/resume";
 
 export function EducationSection() {
@@ -33,9 +21,7 @@ export function EducationSection() {
                 <GraduationCap className="size-6" aria-hidden="true" />
               </span>
               <div className="space-y-2">
-                <CardTitle className="text-xl leading-snug">
-                  {education.institution}
-                </CardTitle>
+                <CardTitle className="text-xl leading-snug">{education.institution}</CardTitle>
                 <CardDescription className="text-base leading-relaxed text-foreground">
                   {education.degree}
                 </CardDescription>
@@ -63,8 +49,8 @@ export function EducationSection() {
                 Let’s build something useful.
               </CardTitle>
               <CardDescription className="max-w-md leading-relaxed text-foreground/70">
-                Get in touch to talk about frontend development, AI-integrated
-                products, and thoughtful user experiences.
+                Get in touch to talk about frontend development, AI-integrated products, and
+                thoughtful user experiences.
               </CardDescription>
             </CardHeader>
             <CardContent className="relative flex flex-wrap gap-3">
@@ -75,11 +61,7 @@ export function EducationSection() {
                 </a>
               </Button>
               <Button asChild variant="outline" className="bg-card/70">
-                <a
-                  href={profile.linkedIn}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={profile.linkedIn} target="_blank" rel="noreferrer">
                   <Linkedin aria-hidden="true" />
                   LinkedIn
                   <ArrowUpRight aria-hidden="true" />

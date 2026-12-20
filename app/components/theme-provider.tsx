@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -18,7 +19,7 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function isTheme(value: string | null): value is Theme {
+export function isTheme(value: string | null): value is Theme {
   return value === "light" || value === "dark" || value === "system";
 }
 
@@ -58,19 +59,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
     const applyTheme = () => {
-      const resolvedTheme =
-        theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
-      document.documentElement.classList.toggle(
-        "dark",
-        resolvedTheme === "dark",
-      );
+      const resolvedTheme = theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
+      document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
       document.documentElement.style.colorScheme = resolvedTheme;
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute(
-          "content",
-          resolvedTheme === "dark" ? "#25252d" : "#f9f9fa",
-        );
+        ?.setAttribute("content", resolvedTheme === "dark" ? "#25252d" : "#f9f9fa");
     };
 
     applyTheme();
@@ -87,11 +81,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

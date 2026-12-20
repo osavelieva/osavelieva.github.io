@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -38,18 +39,14 @@ const defaultSettings: AccessibilitySettings = {
   largeTargets: false,
 };
 
-const AccessibilityContext = createContext<
-  AccessibilityContextValue | undefined
->(undefined);
+const AccessibilityContext = createContext<AccessibilityContextValue | undefined>(undefined);
 
 function readStored(): StoredSettings {
   if (typeof window === "undefined") return {};
 
   try {
-    const value: unknown = JSON.parse(
-      window.localStorage.getItem(storageKey) ?? "{}",
-    );
-    return value && typeof value === "object" ? (value as StoredSettings) : {};
+    const value: unknown = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}");
+    return value && typeof value === "object" ? value : {};
   } catch {
     return {};
   }
@@ -75,10 +72,8 @@ function readSettings(): AccessibilitySettings {
       typeof stored.reduceMotion === "boolean"
         ? stored.reduceMotion
         : window.matchMedia(motionQuery).matches,
-    easyReading:
-      typeof stored.easyReading === "boolean" ? stored.easyReading : false,
-    largeTargets:
-      typeof stored.largeTargets === "boolean" ? stored.largeTargets : false,
+    easyReading: typeof stored.easyReading === "boolean" ? stored.easyReading : false,
+    largeTargets: typeof stored.largeTargets === "boolean" ? stored.largeTargets : false,
   };
 }
 
@@ -151,10 +146,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     setSettingsState(nextSettings);
 
     try {
-      window.localStorage.setItem(
-        storageKey,
-        JSON.stringify({ ...readStored(), ...patch }),
-      );
+      window.localStorage.setItem(storageKey, JSON.stringify({ ...readStored(), ...patch }));
     } catch {
       // Settings still apply when storage is unavailable.
     }
@@ -171,13 +163,12 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     setSettingsState(nextSettings);
   }, []);
 
-  return (
-    <AccessibilityContext.Provider
-      value={{ settings, setSettings, resetSettings }}
-    >
-      {children}
-    </AccessibilityContext.Provider>
+  const value = useMemo(
+    () => ({ settings, setSettings, resetSettings }),
+    [settings, setSettings, resetSettings],
   );
+
+  return <AccessibilityContext.Provider value={value}>{children}</AccessibilityContext.Provider>;
 }
 
 export function useAccessibility() {

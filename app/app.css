@@ -10,16 +10,11 @@
 
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
-    0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
-    0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
-    0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
-    0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
-    0 8px 10px -1px hsl(0 0% 0% / 0.1);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
 
   --tracking-normal: 0em;
@@ -167,26 +162,26 @@
 
 @media (hover: hover) and (pointer: fine) {
   :is(
-    a[href],
-    button,
-    [role="button"],
-    [role="link"],
-    [role="menuitem"],
-    [role="menuitemcheckbox"],
-    [role="menuitemradio"],
-    [role="option"],
-    [role="switch"],
-    [role="tab"],
-    label[for],
-    summary,
-    select,
-    input[type="button"],
-    input[type="checkbox"],
-    input[type="file"],
-    input[type="radio"],
-    input[type="reset"],
-    input[type="submit"]
-  ):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) {
+      a[href],
+      button,
+      [role="button"],
+      [role="link"],
+      [role="menuitem"],
+      [role="menuitemcheckbox"],
+      [role="menuitemradio"],
+      [role="option"],
+      [role="switch"],
+      [role="tab"],
+      label[for],
+      summary,
+      select,
+      input[type="button"],
+      input[type="checkbox"],
+      input[type="file"],
+      input[type="radio"],
+      input[type="reset"],
+      input[type="submit"]
+    ):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) {
     cursor: pointer;
   }
 }
@@ -214,8 +209,7 @@ html[data-text="3"] {
   font-size: 150%;
 }
 
-html:is([data-text="2"], [data-text="3"])
-  [data-slot="button"]:is(.h-8, .h-9, .h-10, .h-11) {
+html:is([data-text="2"], [data-text="3"]) [data-slot="button"]:is(.h-8, .h-9, .h-10, .h-11) {
   max-width: 100%;
   height: auto;
   min-height: 2.25rem;

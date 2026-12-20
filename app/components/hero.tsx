@@ -1,20 +1,8 @@
-import {
-  ArrowUpRight,
-  Download,
-  Linkedin,
-  Mail,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Download, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
+
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { Separator } from "~/components/ui/separator";
 import { profile } from "~/data/resume";
 
@@ -56,7 +44,7 @@ export function Hero() {
           <p className="mt-5 text-xl font-medium text-muted-foreground sm:text-2xl">
             {profile.role}
           </p>
-          <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+          <p className="mt-6 max-w-2xl leading-relaxed text-pretty text-muted-foreground sm:text-lg">
             {profile.summary}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -67,11 +55,7 @@ export function Hero() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-card/70">
-              <a
-                href={profile.linkedIn}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={profile.linkedIn} target="_blank" rel="noreferrer">
                 <Linkedin aria-hidden="true" />
                 Connect on LinkedIn
                 <ArrowUpRight aria-hidden="true" />
@@ -87,9 +71,7 @@ export function Hero() {
           />
           <CardHeader>
             <CardTitle className="text-xl">Let’s connect</CardTitle>
-            <CardDescription>
-              Find me online or drop a message directly.
-            </CardDescription>
+            <CardDescription>Find me online or drop a message directly.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex items-center gap-3 text-sm">
@@ -110,9 +92,7 @@ export function Hero() {
               </span>
               <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">Email</p>
-                <p className="truncate font-medium group-hover:underline">
-                  {profile.email}
-                </p>
+                <p className="truncate font-medium group-hover:underline">{profile.email}</p>
               </div>
             </a>
             <a
@@ -126,16 +106,12 @@ export function Hero() {
               </span>
               <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">LinkedIn</p>
-                <p className="truncate font-medium group-hover:underline">
-                  in/osavelieva
-                </p>
+                <p className="truncate font-medium group-hover:underline">in/osavelieva</p>
               </div>
             </a>
             <Separator />
             <div>
-              <p className="mb-3 text-xs font-medium text-muted-foreground">
-                Core toolkit
-              </p>
+              <p className="mb-3 text-xs font-medium text-muted-foreground">Core toolkit</p>
               <div className="flex flex-wrap gap-2">
                 {["Angular", "React", "TypeScript"].map((technology) => (
                   <Badge key={technology} variant="secondary">

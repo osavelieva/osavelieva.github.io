@@ -54,8 +54,7 @@ export const experiences: Experience[] = [
     company: "MGID",
     position: "Frontend Technical Lead",
     period: "Jan 2023 — Jan 2025",
-    description:
-      "Native advertising platform delivering billions of news stories globally.",
+    description: "Native advertising platform delivering billions of news stories globally.",
     technologies: [
       "Angular",
       "TypeScript",
@@ -81,8 +80,7 @@ export const experiences: Experience[] = [
     company: "Swiss Re",
     position: "Frontend Technical Lead",
     period: "Jun 2020 — Oct 2022",
-    description:
-      "Global reinsurance leader with 70+ offices worldwide since 1863.",
+    description: "Global reinsurance leader with 70+ offices worldwide since 1863.",
     technologies: [
       "Angular",
       "TypeScript",
@@ -170,8 +168,7 @@ export const experiences: Experience[] = [
     company: "EchoStar Corporation",
     position: "Frontend Developer",
     period: "Oct 2015 — Jun 2016",
-    description:
-      "Satellite communication solutions provider (NASDAQ: SATS).",
+    description: "Satellite communication solutions provider (NASDAQ: SATS).",
     technologies: [
       "JavaScript",
       "HTML",
@@ -196,15 +193,8 @@ export const experiences: Experience[] = [
     company: "MobiDev",
     position: "Frontend Developer",
     period: "Oct 2014 — May 2015",
-    description:
-      "Software development company serving clients in the US, Canada, and Europe.",
-    technologies: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "jQuery",
-      "Adobe Photoshop",
-    ],
+    description: "Software development company serving clients in the US, Canada, and Europe.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "jQuery", "Adobe Photoshop"],
     achievements: [
       "Built responsive, cross-browser websites from designs using semantic HTML5, CSS3, and JavaScript.",
       "Worked closely with designers and backend developers to build features that were both user-friendly and technically feasible.",
@@ -217,13 +207,7 @@ export const experiences: Experience[] = [
     position: "Frontend Developer · Freelancer",
     period: "Jan 2014 — Jun 2014",
     description: "B2B wholesale marketplace (now inactive).",
-    technologies: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Bootstrap",
-      "Adobe Photoshop",
-    ],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Adobe Photoshop"],
     achievements: [
       "Converted design mockups into responsive web pages with Bootstrap.",
       "Tested and fine-tuned sites to work consistently across browsers and devices.",
@@ -247,13 +231,7 @@ export const skillGroups = [
   },
   {
     name: "UI libraries",
-    skills: [
-      "Angular Material",
-      "Bootstrap",
-      "shadcn/ui",
-      "Taiga UI",
-      "Tailwind CSS",
-    ],
+    skills: ["Angular Material", "Bootstrap", "shadcn/ui", "Taiga UI", "Tailwind CSS"],
   },
   {
     name: "Testing",
@@ -265,15 +243,7 @@ export const skillGroups = [
   },
   {
     name: "Tooling & CI/CD",
-    skills: [
-      "Azure DevOps",
-      "Gerrit",
-      "Git",
-      "GitHub",
-      "Jenkins",
-      "nx",
-      "SVN",
-    ],
+    skills: ["Azure DevOps", "Gerrit", "Git", "GitHub", "Jenkins", "nx", "SVN"],
   },
   {
     name: "Design & UX",

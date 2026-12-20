@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+
 import { AccessibilityMenu } from "~/components/accessibility-menu";
 import { FrogLogo } from "~/components/frog-logo";
 import { ThemeToggle } from "~/components/theme-toggle";
@@ -30,9 +31,7 @@ export function SiteHeader() {
           </span>
           <span className="hidden leading-tight sm:block">
             <span className="block text-sm font-semibold">{profile.name}</span>
-            <span className="block text-xs text-muted-foreground">
-              Frontend Developer
-            </span>
+            <span className="block text-xs text-muted-foreground">Frontend Developer</span>
           </span>
           <span className="sr-only">Back to top</span>
         </a>
@@ -53,11 +52,7 @@ export function SiteHeader() {
           <AccessibilityMenu />
           <ThemeToggle />
           <Button asChild size="sm" className="px-2.5 sm:px-3">
-            <a
-              href={profile.cvFile}
-              download
-              aria-label="Download CV as a PDF"
-            >
+            <a href={profile.cvFile} download aria-label="Download CV as a PDF">
               <Download aria-hidden="true" />
               <span className="hidden sm:inline">Download CV</span>
             </a>

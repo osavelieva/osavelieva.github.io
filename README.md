@@ -24,10 +24,14 @@ npm run dev
 Validation and production preview:
 
 ```sh
+npm run format:check
+npm run lint
 npm run typecheck
 npm run build
 npm run preview
 ```
+
+Run `npm run format` to format supported files and `npm run lint:fix` to apply safe lint fixes. Oxfmt also sorts imports and `package.json` fields, and uses `app/app.css` to sort Tailwind classes inside `className`, `cn`, `cva`, and `clsx`. Oxlint uses `tsrs` for type-aware rules and runs React Router type generation first, so route types are available in a clean checkout. Formatting style is left to Oxfmt; Oxlint focuses on correctness, suspicious code, accessibility, imports, promises, and performance.
 
 Browser and axe accessibility tests run against the production build:
 
@@ -47,7 +51,7 @@ The site is a user site at `https://osavelieva.github.io`, so it uses root-relat
 
 ## CI/CD
 
-The GitHub Actions workflow installs dependencies, typechecks, builds, and runs Playwright/axe tests on pull requests and pushes to `main`. Deployment to GitHub Pages runs only after a push to `main` (including a merged pull request).
+The GitHub Actions workflow installs dependencies, checks formatting, lints, typechecks, builds, and runs Playwright/axe tests on pull requests and pushes to `main`. Deployment to GitHub Pages runs only after a push to `main` (including a merged pull request).
 
 Create feature branches and open pull requests against `main`; do not commit generated `build/` output.
 

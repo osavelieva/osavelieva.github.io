@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const MODES = {
@@ -15,9 +15,9 @@ const MODES = {
 async function setMode(page: Page, mode: keyof typeof MODES) {
   const { theme, a11y } = MODES[mode];
   await page.addInitScript(
-    ([theme, a11y]) => {
-      localStorage.setItem("olena-cv-theme", theme);
-      localStorage.setItem("olena-cv-a11y", a11y);
+    ([storedTheme, storedA11y]) => {
+      localStorage.setItem("olena-cv-theme", storedTheme);
+      localStorage.setItem("olena-cv-a11y", storedA11y);
     },
     [theme, JSON.stringify(a11y)],
   );
@@ -25,14 +25,7 @@ async function setMode(page: Page, mode: keyof typeof MODES) {
 
 async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
-    .withTags([
-      "wcag2a",
-      "wcag2aa",
-      "wcag21a",
-      "wcag21aa",
-      "wcag22aa",
-      "best-practice",
-    ])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
     .analyze();
 
   const summary = violations.map(
@@ -45,7 +38,9 @@ async function expectNoViolations(page: Page) {
   expect(summary, summary.join("\n\n")).toEqual([]);
 }
 
-for (const mode of Object.keys(MODES) as (keyof typeof MODES)[]) {
+for (const mode of Object.keys(MODES).filter(
+  (candidate): candidate is keyof typeof MODES => candidate in MODES,
+)) {
   test(`axe: home in ${mode} mode`, async ({ page }) => {
     await setMode(page, mode);
     await page.goto("/");
@@ -71,13 +66,7 @@ test("axe: accessibility and theme menus when open", async ({ page }) => {
 test("axe: all earlier roles expanded", async ({ page }) => {
   await page.goto("/");
 
-  for (const company of [
-    "Studytube",
-    "FundedByMe",
-    "EchoStar Corporation",
-    "MobiDev",
-    "XPANN",
-  ]) {
+  for (const company of ["Studytube", "FundedByMe", "EchoStar Corporation", "MobiDev", "XPANN"]) {
     const trigger = page.getByRole("button").filter({ hasText: company });
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");

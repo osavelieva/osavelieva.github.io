@@ -3,9 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("keyboard navigation", () => {
   test.skip(({ isMobile }) => isMobile, "Keyboard flows are desktop-only");
 
-  test("skip link is the first stop and focuses the main content", async ({
-    page,
-  }) => {
+  test("skip link is the first stop and focuses the main content", async ({ page }) => {
     await page.goto("/");
     const skipLink = page.getByRole("link", { name: "Skip to content" });
     await expect(skipLink).toBeAttached();
@@ -15,9 +13,7 @@ test.describe("keyboard navigation", () => {
     await expect(page.locator("main")).toBeFocused();
   });
 
-  test("accessibility menu supports keyboard input and Escape returns focus", async ({
-    page,
-  }) => {
+  test("accessibility menu supports keyboard input and Escape returns focus", async ({ page }) => {
     await page.goto("/");
     const trigger = page.getByRole("button", {
       name: "Accessibility",
@@ -55,9 +51,7 @@ test.describe("accessibility settings", () => {
     expect(await rootFontSize()).toBe("16px");
   });
 
-  test("device preferences enable contrast and reduced motion by default", async ({
-    page,
-  }) => {
+  test("device preferences enable contrast and reduced motion by default", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce", contrast: "more" });
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/\bcontrast\b/);
@@ -120,9 +114,7 @@ test("earlier roles open and close with matching ARIA state", async ({ page }) =
   ).toBeHidden();
 });
 
-test("large text and controls do not cause horizontal overflow", async ({
-  page,
-}) => {
+test("large text and controls do not cause horizontal overflow", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       "olena-cv-a11y",
@@ -146,10 +138,7 @@ test("large text and controls do not cause horizontal overflow", async ({
   expect(popover!.x + popover!.width).toBeLessThanOrEqual(viewport!.width);
 });
 
-test("interactive controls use a pointer cursor on hover", async ({
-  page,
-  isMobile,
-}) => {
+test("interactive controls use a pointer cursor on hover", async ({ page, isMobile }) => {
   test.skip(isMobile, "Hover cursors apply to hover-capable devices");
   await page.goto("/");
 
@@ -188,8 +177,8 @@ for (const theme of ["light", "dark"] as const) {
     isMobile,
   }) => {
     test.skip(isMobile, "Hover colors apply to hover-capable devices");
-    await page.addInitScript((theme) => {
-      localStorage.setItem("olena-cv-theme", theme);
+    await page.addInitScript((selectedTheme) => {
+      localStorage.setItem("olena-cv-theme", selectedTheme);
       localStorage.setItem("olena-cv-a11y", JSON.stringify({ contrast: true }));
     }, theme);
     await page.goto("/");

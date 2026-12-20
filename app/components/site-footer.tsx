@@ -1,4 +1,5 @@
 import { ArrowUp, Linkedin, Mail } from "lucide-react";
+
 import { profile } from "~/data/resume";
 
 export function SiteFooter() {

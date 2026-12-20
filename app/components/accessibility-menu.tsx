@@ -1,10 +1,7 @@
 import { AArrowDown, AArrowUp, Accessibility } from "lucide-react";
 import { useId } from "react";
-import {
-  TEXT_STEPS,
-  useAccessibility,
-  type AccessibilitySettings,
-} from "~/components/accessibility-provider";
+
+import { TEXT_STEPS, useAccessibility } from "~/components/accessibility-provider";
 import { Button } from "~/components/ui/button";
 import {
   Popover,
@@ -48,8 +45,7 @@ export function AccessibilityControls() {
 
   return (
     <div className="space-y-3">
-      <div
-        role="group"
+      <fieldset
         aria-labelledby={`${id}-size`}
         className="flex flex-wrap items-center gap-x-3 gap-y-2"
       >
@@ -85,16 +81,13 @@ export function AccessibilityControls() {
             <AArrowUp aria-hidden="true" />
           </Button>
         </div>
-      </div>
+      </fieldset>
 
       {toggles.map(({ key, label, hint }) => (
         <div key={key} className="flex items-center gap-3">
           <label htmlFor={`${id}-${key}`} className="flex-1">
             <span className="block text-sm font-medium">{label}</span>
-            <span
-              id={`${id}-${key}-hint`}
-              className="block text-xs text-muted-foreground"
-            >
+            <span id={`${id}-${key}-hint`} className="block text-xs text-muted-foreground">
               {hint}
             </span>
           </label>
@@ -102,23 +95,14 @@ export function AccessibilityControls() {
             id={`${id}-${key}`}
             aria-describedby={`${id}-${key}-hint`}
             checked={settings[key]}
-            onCheckedChange={(checked) =>
-              setSettings({ [key]: checked } as Partial<AccessibilitySettings>)
-            }
+            onCheckedChange={(checked) => setSettings({ [key]: checked })}
           />
         </div>
       ))}
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t pt-2">
-        <span className="text-xs text-muted-foreground">
-          Saved on this device
-        </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="ml-auto"
-          onClick={resetSettings}
-        >
+        <span className="text-xs text-muted-foreground">Saved on this device</span>
+        <Button variant="ghost" size="sm" className="ml-auto" onClick={resetSettings}>
           Reset to default
         </Button>
       </div>
@@ -132,12 +116,7 @@ export function AccessibilityMenu() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Accessibility"
-          title="Accessibility"
-        >
+        <Button variant="outline" size="icon" aria-label="Accessibility" title="Accessibility">
           <Accessibility aria-hidden="true" />
         </Button>
       </PopoverTrigger>

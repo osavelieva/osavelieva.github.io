@@ -35,11 +35,7 @@ export function SkillsSection() {
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2 px-5">
                 {group.skills.map((skill) => (
-                  <Badge
-                    key={skill}
-                    variant="outline"
-                    className="bg-background/60 font-normal"
-                  >
+                  <Badge key={skill} variant="outline" className="bg-background/60 font-normal">
                     {skill}
                   </Badge>
                 ))}

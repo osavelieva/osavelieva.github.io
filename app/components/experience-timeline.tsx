@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+
 import { SectionHeading } from "~/components/section-heading";
 import {
   Accordion,
@@ -7,13 +8,7 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion";
 import { Badge } from "~/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { experiences, type Experience } from "~/data/resume";
 
 const recentRoles = experiences.slice(0, 3);
@@ -47,11 +42,7 @@ function RoleDetails({ role }: { role: Experience }) {
       </ul>
       <div className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
         {role.technologies.map((technology) => (
-          <Badge
-            key={technology}
-            variant="secondary"
-            className="font-normal"
-          >
+          <Badge key={technology} variant="secondary" className="font-normal">
             {technology}
           </Badge>
         ))}
@@ -82,10 +73,7 @@ export function ExperienceTimeline() {
         />
 
         <div className="relative">
-          <div
-            className="absolute top-8 bottom-8 left-[7px] w-px bg-border"
-            aria-hidden="true"
-          />
+          <div className="absolute top-8 bottom-8 left-[7px] w-px bg-border" aria-hidden="true" />
 
           <div className="space-y-6">
             {recentRoles.map((role) => (
@@ -117,11 +105,7 @@ export function ExperienceTimeline() {
           <p className="mt-10 mb-4 pl-8 font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase sm:pl-10">
             Earlier roles
           </p>
-          <Accordion
-            type="multiple"
-            className="space-y-4"
-            aria-label="Earlier roles"
-          >
+          <Accordion type="multiple" className="space-y-4" aria-label="Earlier roles">
             {earlierRoles.map((role) => (
               <AccordionItem
                 key={role.id}
@@ -133,9 +117,7 @@ export function ExperienceTimeline() {
                   <AccordionTrigger className="rounded-none px-5 py-5 hover:bg-muted/20 hover:no-underline sm:px-6">
                     <div className="grid gap-3 pr-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                       <div>
-                        <p className="text-base font-semibold text-balance">
-                          {role.position}
-                        </p>
+                        <p className="text-base font-semibold text-balance">{role.position}</p>
                         <p className="mt-1 text-sm font-normal text-muted-foreground">
                           {role.company}
                         </p>

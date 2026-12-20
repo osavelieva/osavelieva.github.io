@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun, SunMoon } from "lucide-react";
 import { useState } from "react";
-import { useTheme, type Theme } from "~/components/theme-provider";
+
+import { isTheme, useTheme, type Theme } from "~/components/theme-provider";
 import { Button } from "~/components/ui/button";
 import {
   DropdownMenu,
@@ -25,29 +26,27 @@ export function ThemeToggle() {
   return (
     <div ref={setContainer}>
       <DropdownMenu modal={false}>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Choose color theme">
-          <SunMoon aria-hidden="true" />
-        </Button>
-      </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          className="w-40"
-          container={container ?? undefined}
-        >
-        <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup
-          value={theme}
-          onValueChange={(value) => setTheme(value as Theme)}
-        >
-          {themeOptions.map(({ value, label, icon: Icon }) => (
-            <DropdownMenuRadioItem key={value} value={value}>
-              <Icon aria-hidden="true" />
-              {label}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label="Choose color theme">
+            <SunMoon aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-40" container={container ?? undefined}>
+          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup
+            value={theme}
+            onValueChange={(value) => {
+              if (isTheme(value)) setTheme(value);
+            }}
+          >
+            {themeOptions.map(({ value, label, icon: Icon }) => (
+              <DropdownMenuRadioItem key={value} value={value}>
+                <Icon aria-hidden="true" />
+                {label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
