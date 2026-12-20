@@ -45,6 +45,7 @@ Browser tests run against the production build, so run `npm run build` first. Lo
 ## Code conventions
 
 - Keep changes focused and consistent with the existing TypeScript and React style.
+- Use en dashes (–) instead of em dashes in all editable text, including CV content, metadata, and documentation.
 - Use functional components, typed props, and strict TypeScript. Avoid `any` and unnecessary client-side state.
 - Put reusable UI in `app/components`, shadcn primitives in `app/components/ui`, shared helpers in `app/lib`, and CV content in `app/data`.
 - Use the `cn` helper from `~/lib/utils` for conditional classes.

@@ -7,6 +7,13 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-500.css";
+import "@fontsource/poppins/latin-600.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/roboto-mono/latin-400.css";
+import "@fontsource/roboto-mono/latin-500.css";
+
 import {
   AccessibilityProvider,
   accessibilityInitScript,
@@ -22,16 +29,6 @@ export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/icons/frog-180.png" },
   { rel: "manifest", href: "/site.webmanifest" },
   { rel: "canonical", href: "https://osavelieva.github.io/" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap",
-  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

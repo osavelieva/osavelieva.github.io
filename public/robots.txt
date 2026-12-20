@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://osavelieva.github.io/sitemap.xml
