@@ -1,87 +1,56 @@
-# Welcome to React Router!
+# Olena Savelieva — CV
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A single-page CV built with React, React Router, Tailwind CSS, and shadcn/ui. The visual theme is [Candyland from tweakcn](https://tweakcn.com/themes/candyland), with light, dark, and system appearance options.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+The header accessibility menu provides text scaling (100–150%), high contrast, reduced motion, easier reading, and larger pointer targets. Explicit choices are saved on the device; unset contrast and motion controls follow system preferences.
 
-## Features
+## Content
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+`input/Olena_Savelieva_Senior_Frontend_CV_20260920.pdf` is the authoritative source. The structured content used by the site lives in `app/data/resume.ts`, and the downloadable copy is served from `public/Olena_Savelieva_Senior_Frontend_CV_20260920.pdf`.
 
-## Getting Started
+When updating the CV, update both the structured data and the downloadable PDF.
 
-### Installation
+The frog logo and generated favicon/manifest icons use Font Awesome Free v7.3.1 ([license](https://fontawesome.com/license/free)); attribution is retained in the SVG assets and logo component.
 
-Install the dependencies:
+## Local development
 
-```bash
-npm install
-```
+Requires Node.js 24 or a compatible version meeting React Router's `>=22.22.0` requirement.
 
-### Development
-
-Start the development server with HMR:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Validation and production preview:
 
-## Building for Production
-
-Create a production build:
-
-```bash
+```sh
+npm run typecheck
 npm run build
+npm run preview
 ```
 
-## Deployment
+Browser and axe accessibility tests run against the production build:
 
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+```sh
+npm run build
+npm run test:e2e   # All browser checks
+npm run test:a11y  # axe checks only
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+Tests cover desktop, phone, and small-phone viewports; light, dark, high-contrast, and large-text modes; open menus and accordions; keyboard navigation; persistence; system preferences; and horizontal overflow. Local runs use installed Google Chrome, while CI installs Chromium automatically.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Rendering and GitHub Pages
 
-### DIY Deployment
+GitHub Pages cannot run a Node.js SSR server. React Router therefore prerenders the `/` route at build time (`ssr: true` and `prerender: ["/"]` in `react-router.config.ts`). This produces fully rendered HTML in `build/client`, which then hydrates in the browser.
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+The site is a user site at `https://osavelieva.github.io`, so it uses root-relative asset paths and does not need a repository base path. `public/.nojekyll` ensures static assets are published without Jekyll processing.
 
-Make sure to deploy the output of `npm run build`
+## CI/CD
 
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
+The GitHub Actions workflow installs dependencies, typechecks, builds, and runs Playwright/axe tests on pull requests and pushes to `main`. Deployment to GitHub Pages runs only after a push to `main` (including a merged pull request).
 
-## Styling
+Create feature branches and open pull requests against `main`; do not commit generated `build/` output.
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+## Custom domain
 
----
-
-Built with ❤️ using React Router.
+The site is intended to use the default `osavelieva.github.io` hostname. Leave **Settings → Pages → Custom domain** empty and do not add a `CNAME` file unless a custom domain is deliberately configured.
