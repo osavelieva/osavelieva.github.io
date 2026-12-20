@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "insertFinalNewline": true,
+  "sortImports": true,
+  "sortTailwindcss": {
+    "stylesheet": "./app/app.css",
+    "functions": ["cn", "cva", "clsx"]
+  },
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    ".react-router/**",
+    "build/**",
+    "test-results/**",
+    "playwright-report/**",
+    "input/**"
+  ]
+}

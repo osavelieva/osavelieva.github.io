@@ -1,0 +1,35 @@
+{
+  "name": "Olena Savelieva — Senior Frontend Developer",
+  "short_name": "Olena's CV",
+  "description": "CV of Olena Savelieva, Senior Frontend Developer specializing in Angular, React, and TypeScript.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9fa",
+  "theme_color": "#f2d7d5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/frog-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/frog-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/frog-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
